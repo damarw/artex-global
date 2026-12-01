@@ -45,8 +45,39 @@ Lima aturan deteksi untuk aktivitas ARTEX sendiri (user-agent enrich, guard audi
 recording proxy CA, self-update egress, destructive command hunting). Rujuk saat menulis
 laporan yang butuh sudut pandang defender.
 
+
+## 4. Binary pemindaian (sudah ada di image)
+
+```
+nuclei · sqlmap · ffuf · httpx · katana · dalfox · jwt_tool · searchsploit
+commix · ysoserial · interactsh-client · nuclei-templates (31 set ter-bake)
+```
+
+Jangan menulis ulang fungsinya. Panggil langsung dengan batas waktu dan satu target per perintah.
+
+## 5. `pentest` — satu pintu untuk semua alat
+
+```
+pentest info                  versi semua alat
+pentest recon   <target>      httpx -> katana -> ffuf ringkas
+pentest probe   <target>      httpx saja
+pentest crawl   <target>      katana (JS-aware)
+pentest paths   <target>      ffuf wordlist path
+pentest scan    <target>      nuclei template kritis/tinggi
+pentest sqli    <url>         sqlmap (gerbang deep)
+pentest xss     <url>         dalfox (gerbang deep)
+pentest poc     <cve|produk>  searchsploit
+pentest exploit <module>      metasploit (tidak terpasang bila INSTALL_MSF=0)
+pentest shell   <cmd...>      shell di balik gerbang deep
+pentest gate    <enable|disable|stop|status|log>
+```
+
+Setiap perintah tercatat di audit deeptool dan keluarannya disimpan di `/app/data/deep/runs/`,
+jadi bisa langsung dilampirkan sebagai bukti temuan.
+
 ## Urutan kerja yang disarankan
 
 ```
-cbh recon → cbh surface → classify → hunt-* skill → deeptool run (L2+) → triage → report
+pentest probe → pentest crawl → pentest scan → cbh classify → hunt-* skill →
+pentest sqli/xss (L2+, lewat gerbang) → triage → report
 ```
